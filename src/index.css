@@ -2,16 +2,16 @@
 
 :root {
   --void: #04060b;
-  --deep: #080d16;
-  --panel: #0b121e;
-  --panel-soft: #0f1928;
-  --line: rgba(143, 228, 255, .16);
-  --cyan: #7de8ff;
-  --cyan-bright: #d4f8ff;
-  --violet: #8b5cf6;
-  --acid: #c6ff4a;
-  --text: #edf8ff;
-  --muted: #88a0b3;
+  --deep: #100711;
+  --panel: #160a19;
+  --panel-soft: #221026;
+  --line: rgba(241, 86, 125, .22);
+  --cyan: #ff4f70;
+  --cyan-bright: #ffe3ee;
+  --violet: #a855f7;
+  --acid: #d7a5ff;
+  --text: #fff1f7;
+  --muted: #b796ae;
   --mono: 'Space Mono', monospace;
   --display: 'Exo 2', sans-serif;
   font-family: var(--display);
