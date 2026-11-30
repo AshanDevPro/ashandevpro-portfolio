@@ -1,166 +1,128 @@
+import { useState } from 'react'
 import './App.css'
 
-const gameServices = [
-  { number: '01', title: 'Unity Development', description: 'Our primary platform for polished 2D and 3D games with clean code, strong performance, and thoughtful user experience.', items: ['Gameplay mechanics, controllers, and AI', 'Menus, HUDs, UI, and complete game flows', 'Optimization, debugging, testing, and networking', 'Publishing preparation and platform integrations'], tags: ['Mobile', 'PC', 'WebGL'] },
-  { number: '02', title: 'Godot Development', description: 'New development and improvements for existing Godot projects across 2D and 3D.', items: ['GDScript and C# functionality', 'Custom gameplay systems and mechanics', 'User interfaces and game flows', 'Debugging and technical improvements'], tags: ['2D', '3D', 'GDScript'] },
-  { number: '03', title: 'HTML5 & Browser Games', description: 'Interactive experiences users can access directly through modern web browsers.', items: ['Lightweight HTML5 games', 'Unity WebGL experiences', 'Interactive game websites', 'Web platform and system integrations'], tags: ['HTML5', 'WebGL', 'Web'] },
-  { number: '04', title: 'AR & VR Experiences', description: 'Immersive applications developed around the requirements of the target platform and hardware.', items: ['Interactive AR prototypes', 'VR gameplay systems', 'Training and simulation experiences', 'Platform-focused technical development'], tags: ['AR', 'VR', 'Simulation'] },
-  { number: '05', title: 'Custom Game Systems', description: 'Supporting technology designed to improve functionality, production workflows, and player experience.', items: ['Progression, achievements, and save data', 'Economies, rewards, shops, and inventories', 'Analytics and backend integrations', 'AI behavior, editor tools, and utilities'], tags: ['Systems', 'Backend', 'Tools'] },
-  { number: '06', title: 'Monetization & Growth', description: 'Player-conscious monetization and live-game support based on the game, audience, platform, and business goals.', items: ['Rewarded and interstitial advertising', 'In-app purchases and virtual currencies', 'Monetization SDK and shop integration', 'Analytics, engagement tracking, and updates'], tags: ['IAP', 'Ads', 'Analytics'] },
+const capabilities = [
+  { code: '01', title: 'Unity Systems', text: 'Gameplay, AI, controls, UI, optimization, and production-ready builds for mobile, PC, and WebGL.', tags: ['UNITY', 'C#', '2D / 3D'] },
+  { code: '02', title: 'Browser Worlds', text: 'Fast, accessible HTML5 and WebGL experiences engineered to run directly in modern browsers.', tags: ['HTML5', 'WEBGL', 'REACT'] },
+  { code: '03', title: 'Immersive Reality', text: 'Focused AR and VR prototypes for interactive products, simulation, training, and spatial play.', tags: ['AR', 'VR', 'XR'] },
+  { code: '04', title: 'Intelligent Tools', text: 'AI-powered features, workflow automation, interactive utilities, and software built around a real problem.', tags: ['AI', 'TOOLS', 'AUTOMATION'] },
 ]
 
-const lifecycle = [
-  ['Planning & Consultation', 'Align the idea, audience, requirements, budget, and project scope.'],
-  ['Prototyping & Development', 'Build a playable core and expand features through clear milestones.'],
-  ['Design & Integration', 'Bring assets, animation, audio, UI, and gameplay into one cohesive experience.'],
-  ['Testing & Optimization', 'Fix issues, improve performance, and prepare reliable platform builds.'],
-  ['Publishing & Launch', 'Support technical builds, SDK integrations, platform requirements, and release.'],
-  ['Maintenance & Updates', 'Continue with bug fixes, compatibility updates, optimization, and new features.'],
+const transmissions = [
+  ['DISCOVER', 'Map the idea, audience, platform, risks, and success criteria.'],
+  ['PROTOTYPE', 'Build the playable core and validate the experience early.'],
+  ['ENGINEER', 'Develop polished systems, interfaces, integrations, and content.'],
+  ['CALIBRATE', 'Test, optimize, review, and refine across target devices.'],
+  ['LAUNCH', 'Prepare reliable builds and support the release sequence.'],
 ]
 
-const reasons = [
-  ['5+ years', 'Continuous Unity game-development experience since 2021.'],
-  ['Transparent', 'Open communication about progress, challenges, milestones, and decisions.'],
-  ['Collaborative', 'Frequent reviews and feedback keep the product aligned with your vision.'],
-  ['Practical', 'Realistic schedules, clearly defined requirements, and early risk communication.'],
-  ['Quality-led', 'Maintainable code, technical stability, smooth performance, and thoughtful UX.'],
-  ['Long-term', 'Optional maintenance and development support beyond the initial launch.'],
-  ['Flexible', 'Tools, engines, and technologies selected around the project—not the other way around.'],
-]
+const stack = ['UNITY', 'GODOT', 'C#', 'REACT', 'WEBGL', 'HTML5', 'MOBILE', 'AR / VR', 'AI SYSTEMS']
 
-const process = [
-  ['Discover', 'Understand the idea, users, platform, goals, and requirements.'],
-  ['Plan', 'Define the approach, scope, milestones, and deliverables.'],
-  ['Build', 'Develop gameplay, interfaces, software systems, and integrations.'],
-  ['Review', 'Share progress, collect feedback, test, and improve.'],
-  ['Deliver', 'Finalize the product, prepare builds, and support launch.'],
-  ['Support', 'Maintain, optimize, update, and continue development.'],
-]
-
-const highlights = [
-  ['projects', '10+', 'Projects Completed'],
-  ['games', '5+', 'Game Experiences'],
-  ['code', '5+', 'Years of Development'],
-  ['people', 'Open to', 'Collaborations & Opportunities'],
-]
-
-function HighlightIcon({ name }: { name: string }) {
-  if (name === 'projects') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4-8 4-8-4 8-4Zm-8 9 8 4 8-4M4 17l8 4 8-4" /></svg>
-  if (name === 'games') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5.2l-1.2 3.6a2 2 0 0 1-3.2.9L14.2 16H9.8l-2.2 1.7a2 2 0 0 1-3.2-.9l-1.2-3.6A4 4 0 0 1 7 8Z" /><path d="M8 11v4m-2-2h4m6-1h.01m2 2h.01" /></svg>
-  if (name === 'code') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18" /></svg>
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+function SignalIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a11 11 0 0 1 16 0M7.5 13.5a6.5 6.5 0 0 1 9 0M11 10.4a2 2 0 0 1 2 0" /><circle cx="12" cy="19" r="1" /></svg>
 }
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = () => setMenuOpen(false)
+
   return (
     <main>
-      <div className="highlight-bar">
-        <p><span>●</span> Website under maintenance</p>
-        <a href="#contact">Have a project? Let’s talk <span>↗</span></a>
-      </div>
-      <nav className="nav" aria-label="Main navigation">
-        <a className="logo" href="#top" aria-label="Ashan Dev home">
-          <img src="/logoblack.png" alt="Ashan Dev" onError={(event) => { event.currentTarget.src = '/logo.png' }} />
+      <div className="space-noise" aria-hidden="true" />
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="Ashan Dev home" onClick={closeMenu}>
+          <span className="brand-mark">A</span>
+          <span><strong>ASHAN</strong>DEV<small>INTERACTIVE LAB</small></span>
         </a>
-        <div className="nav-links">
-          <a href="#top">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
-          <a className="nav-cta" href="#contact">Contact <span>↗</span></a>
-        </div>
-      </nav>
+        <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>
+          <span /><span /><span /><span className="sr-only">Toggle navigation</span>
+        </button>
+        <nav id="site-nav" className={menuOpen ? 'nav-open' : ''} aria-label="Main navigation">
+          <a href="#mission" onClick={closeMenu}>Mission</a>
+          <a href="#capabilities" onClick={closeMenu}>Capabilities</a>
+          <a href="#protocol" onClick={closeMenu}>Protocol</a>
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>Open channel</a>
+        </nav>
+        <div className="header-status"><i /> SYSTEM ONLINE</div>
+      </header>
 
       <section className="hero" id="top">
-        <div className="hero-glow hero-glow-one" /><div className="hero-glow hero-glow-two" />
-        <div className="eyebrow"><span className="status-dot" /> Game development studio · AI solutions · Digital innovation</div>
-        <h1>Turning creative ideas into <em>interactive experiences.</em></h1>
-        <div className="hero-bottom">
-          <div>
-            <p>We build engaging games, interactive applications, and intelligent digital solutions—from early concepts to launch and long-term support.</p>
-            <p className="hero-trust">With over five years of game development experience, we combine technical expertise, creativity, teamwork, and transparent communication around every client’s goals.</p>
-            <div className="hero-actions"><a className="button button-primary" href="#contact">Build with us <span>↗</span></a><a className="button button-secondary" href="#projects">Explore projects</a></div>
+        <div className="hero-copy">
+          <div className="section-label"><span>ORBITAL NODE 07</span><span>COLOMBO / LK</span></div>
+          <p className="hero-kicker">Independent game & digital studio</p>
+          <h1>WE BUILD<br /><em>NEW WORLDS.</em></h1>
+          <p className="hero-intro">Games, interactive systems, and intelligent digital products engineered from first signal to final launch.</p>
+          <div className="hero-actions">
+            <a className="button primary" href="#capabilities">Explore systems</a>
+            <a className="button ghost" href="mailto:isharaashanpro@gmail.com">Start a mission</a>
           </div>
-          <div className="hero-stat"><strong>Games first.</strong><span>Innovation always.</span></div>
-        </div>
-        <div className="metrics-bar" aria-label="Studio highlights">
-          <div className="metrics-title"><span>3</span><strong>Highlights</strong></div>
-          {highlights.map(([icon, value, label]) => <div className="metric" key={label}><HighlightIcon name={icon} /><div><strong>{value}</strong><span>{label}</span></div></div>)}
-        </div>
-        <div className="tech-strip" id="skills" aria-label="Skills and technologies">{['Unity', 'Godot', 'Mobile', 'PC', 'WebGL', 'HTML5', 'AR / VR', 'AI'].map((tech) => <span key={tech}>{tech}</span>)}</div>
-      </section>
-
-      <section className="intro section" id="about">
-        <div className="section-kicker"><span>01</span> About Ashan Dev</div>
-        <div className="intro-grid">
-          <h2>More than game development.</h2>
-          <div className="body-copy">
-            <p>Ashan Dev is a game development-focused digital agency led by Ishara Ashan. We help individuals, creators, startups, and businesses turn ideas into functional digital products.</p>
-            <p>Our core expertise is Unity, supported by experience with Godot, browser games, mobile and PC platforms, immersive AR/VR, and AI-powered applications.</p>
-            <p>We collaborate across development, design, and problem-solving to deliver complete projects. Testing, optimization, maintenance, monetization planning, updates, and technical support remain important well beyond the final build.</p>
-            <blockquote>Build with purpose. Communicate transparently. Support beyond launch.</blockquote>
+          <div className="hero-meta">
+            <span><b>05+</b> years developing</span>
+            <span><b>10+</b> projects completed</span>
+            <span><b>∞</b> ideas in orbit</span>
           </div>
         </div>
+
+        <div className="orbital-display" aria-label="Decorative orbital interface">
+          <div className="orbit orbit-one"><i /></div>
+          <div className="orbit orbit-two"><i /></div>
+          <div className="orbit orbit-three" />
+          <div className="planet"><div className="planet-grid" /><span>AD</span></div>
+          <div className="target-line line-a" /><div className="target-line line-b" />
+          <div className="display-note note-a"><small>CORE</small><strong>STABLE</strong></div>
+          <div className="display-note note-b"><small>VECTOR</small><strong>27.4°</strong></div>
+          <div className="display-coordinate">06°55'N<br />79°51'E</div>
+        </div>
+        <div className="scroll-cue"><span>SCROLL TO TRANSMIT</span><i /></div>
       </section>
 
-      <section className="services section" id="projects">
-        <div className="section-heading">
-          <div><div className="section-kicker light"><span>02</span> What we build</div><h2>Game development services</h2></div>
-          <p>Complete technical and creative support for games across platforms.</p>
+      <section className="signal-strip" aria-label="Technology stack"><div>{[...stack, ...stack].map((item, index) => <span key={`${item}-${index}`}><i />{item}</span>)}</div></section>
+
+      <section className="mission section" id="mission">
+        <div className="section-index"><span>01</span><i /></div>
+        <div className="mission-heading"><p className="eyebrow">MISSION PROFILE</p><h2>From a raw idea to an experience <em>people remember.</em></h2></div>
+        <div className="mission-copy">
+          <p>Ashan Dev is an independent game development and digital innovation studio led by Ishara Ashan. We partner with creators, startups, and businesses to turn ambitious concepts into functional, enjoyable products.</p>
+          <p>Our core is game development. Around it, we build browser experiences, immersive prototypes, AI-powered features, and custom tools—choosing the right technology for the mission, never the other way around.</p>
+          <div className="quote-module"><SignalIcon /><blockquote>Build with purpose. Communicate clearly. Support beyond launch.</blockquote></div>
         </div>
-        <div className="service-grid">
-          {gameServices.map((service) => <article className="service-card" key={service.number}><span className="service-number">{service.number}</span><h3>{service.title}</h3><p>{service.description}</p><ul className="service-list">{service.items.map((item) => <li key={item}>{item}</li>)}</ul><div className="tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></article>)}
-        </div>
-        <p className="service-note">Monetization and audience growth cannot be guaranteed. Careful implementation, analytics, and continuous improvement help clients make better-informed decisions while protecting the player experience.</p>
       </section>
 
-      <section className="lifecycle section">
-        <div className="section-kicker"><span>03</span> Complete support</div>
-        <div className="lifecycle-layout">
-          <div className="sticky-copy"><h2>From your first idea to post-launch success.</h2><p>We support the full development lifecycle, keeping creative goals and technical decisions aligned at every stage.</p></div>
-          <div className="lifecycle-list">{lifecycle.map(([title, description], index) => <article key={title}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div>
+      <section className="capabilities section" id="capabilities">
+        <div className="section-head"><div><p className="eyebrow">CAPABILITY MATRIX</p><h2>Systems designed<br />for <em>play.</em></h2></div><p>Multi-platform development for interactive ideas at every stage—from rapid prototype to reliable release.</p></div>
+        <div className="capability-grid">
+          {capabilities.map((capability) => <article className="capability-card" key={capability.code}>
+            <div className="card-top"><span>{capability.code}</span><i /></div><div className="card-glyph" aria-hidden="true"><span>{capability.code}</span></div>
+            <h3>{capability.title}</h3><p>{capability.text}</p><div className="tag-row">{capability.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+          </article>)}
         </div>
       </section>
 
       <section className="founder section">
-        <div className="founder-card">
-          <div className="section-kicker"><span>04</span> Founder & team</div><h2>Hello, I’m Ishara Ashan.</h2>
-          <p>I’m the founder of Ashan Dev, a Unity game developer, and a technology enthusiast passionate about creating interactive experiences and solving real problems through software.</p>
-          <p>Since beginning with Unity in 2021, I’ve expanded across gameplay programming, 2D and 3D development, user interfaces, optimization, cross-platform development, Godot, AR/VR, and AI.</p>
-          <p>My goal is to build a reliable, sustainable studio where clients can share ideas confidently, collaborate throughout development, and receive continued support after launch. I value honest communication, responsibility, continuous learning, long-term partnerships, and work that creates real value.</p>
-          <blockquote>Game development is not simply about writing code. It is about bringing ideas to life and building technology people enjoy using.</blockquote>
-          <p className="founder-signoff">Founder & Game Developer — Ashan Dev</p>
-        </div>
-        <div className="team-card">
-          <span className="card-label">How we work</span><h3>Creative minds. Technical skills. One shared vision.</h3>
-          <p>Quality games bring together gameplay design, visuals, animation, engineering, testing, optimization, and careful planning. Our collaborative approach combines these skills around the larger vision behind every project.</p>
-          <p>Whether we are building an independent game, developing a prototype, improving an existing project, or preparing a product for release, we aim to work as a dependable development partner—not simply complete assigned tasks.</p>
-          <ul><li>Clear responsibilities</li><li>Consistent communication</li><li>Practical workflows</li><li>Quality throughout production</li></ul>
+        <div className="founder-visual" aria-hidden="true"><div className="scan-frame"><span className="scan-line" /><strong>IA</strong><small>FOUNDER // DEVELOPER</small></div><div className="visual-data"><span>SUBJECT 001</span><span>STATUS: ACTIVE</span></div></div>
+        <div className="founder-copy">
+          <p className="eyebrow">PILOT PROFILE</p><h2>HELLO, I'M<br /><em>ISHARA ASHAN.</em></h2>
+          <p>I’m a Unity game developer and technology builder focused on bringing interactive ideas to life. Since 2021, I’ve expanded from gameplay programming into 2D and 3D production, interfaces, optimization, cross-platform development, Godot, AR/VR, and AI.</p>
+          <p>My aim is simple: create a dependable studio where clients can share bold ideas, understand the process, and receive thoughtful support after launch.</p>
+          <div className="values"><span>CREATIVITY</span><span>CLARITY</span><span>RELIABILITY</span><span>CURIOSITY</span></div>
         </div>
       </section>
 
-      <section className="ai-section section">
-        <div className="ai-orbit" aria-hidden="true"><span>AI</span></div>
-        <div><div className="section-kicker"><span>05</span> Beyond games</div><h2>AI solutions for real-world problems.</h2><p>Technology should do more than look impressive. We create useful systems that simplify processes, improve productivity, and open new opportunities.</p><div className="ai-services">{['AI-powered features & integrations', 'Custom web apps & interactive tools', 'Workflow automation', 'Business process software', 'Training & simulations', 'Proof-of-concept prototypes', 'Custom software for specific needs'].map((item) => <span key={item}>{item}</span>)}</div><p className="ai-approach">Our approach begins by understanding the real problem before choosing the right technology to solve it.</p></div>
+      <section className="protocol section" id="protocol">
+        <div className="section-head"><div><p className="eyebrow">LAUNCH PROTOCOL</p><h2>One clear path.<br /><em>Five phases.</em></h2></div><p>Every engagement is adapted to the idea, but the signal stays clear: align early, share progress, test thoroughly, and deliver responsibly.</p></div>
+        <div className="protocol-list">{transmissions.map(([title, copy], index) => <article key={title}><div className="protocol-index">{String(index + 1).padStart(2, '0')}</div><h3>{title}</h3><p>{copy}</p><span className="protocol-state">{index === 0 ? 'ENTRY POINT' : 'SEQUENCE'}</span></article>)}</div>
       </section>
 
-      <section className="why section">
-        <div className="section-heading dark-text"><div><div className="section-kicker"><span>06</span> Why Ashan Dev</div><h2>A dependable development partner.</h2></div><p>Every project deserves careful thinking, reliable engineering, and a partnership built on trust.</p></div>
-        <div className="reason-grid">{reasons.map(([title, description], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+      <section className="contact section" id="contact">
+        <div className="contact-radar" aria-hidden="true"><i /><i /><i /><span /></div>
+        <p className="eyebrow">COMMUNICATION CHANNEL OPEN</p><h2>HAVE AN IDEA<br />IN <em>YOUR ORBIT?</em></h2>
+        <p>Tell us what you want to build. We’ll help define the path from concept to something real, playable, and ready to launch.</p>
+        <a className="button primary large" href="mailto:isharaashanpro@gmail.com">Transmit project brief</a><div className="contact-code">CHANNEL // ISHARAASHANPRO@GMAIL.COM</div>
       </section>
 
-      <section className="mission section">
-        <article><span>Our mission</span><p>To transform creative ideas into engaging games and useful digital solutions through reliable development, technical innovation, transparent collaboration, and long-term partnerships.</p></article>
-        <article><span>Our vision</span><p>To become a trusted international game and technology studio recognized for creative experiences, dependable engineering, intelligent solutions, and lasting client value.</p></article>
-      </section>
-
-      <section className="process section" id="process">
-        <div className="section-kicker"><span>07</span> Development process</div><h2>Clear from discovery to support.</h2>
-        <div className="process-grid">{process.map(([title, description], index) => <article key={title}><div className="process-number">{String(index + 1).padStart(2, '0')}</div><h3>{title}</h3><p>{description}</p></article>)}</div>
-      </section>
-
-      <footer id="contact">
-        <p className="footer-kicker">Have a game idea?</p><h2>Let’s bring it <em>to life.</em></h2>
-        <p className="footer-copy">Whether you’re an independent creator, startup, business, or established studio, we’re ready to collaborate—from original game concepts and existing-project improvements to technical integrations and ongoing support.</p>
-        <a className="footer-cta" href="mailto:hello@example.com">Start a conversation <span>↗</span></a>
-        <div className="footer-bottom"><div><img src="/logoblack.png" alt="Ashan Dev" /><p>Founded and led by Ishara Ashan<br />Developing games since 2021</p></div><div className="footer-links"><a href="#top">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><p>© 2026 Ashan Dev</p></div>
+      <footer>
+        <a className="brand footer-brand" href="#top"><span className="brand-mark">A</span><span><strong>ASHAN</strong>DEV<small>INTERACTIVE LAB</small></span></a>
+        <p>Game development. Interactive systems. Digital innovation.</p><div><span>© 2026 ASHAN DEV</span><span>SRI LANKA // AVAILABLE WORLDWIDE</span><a href="#top">RETURN TO ORBIT</a></div>
       </footer>
     </main>
   )

@@ -1,61 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Space+Mono:wght@400;700&display=swap');
+
 :root {
-  /* Main surfaces */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F9F7FD;
-  --bg-card: #FFFFFF;
-  --bg-soft-purple: #F3E8FF;
-
-  /* Branding */
-  --primary: #8B00F5;
-  --magenta: #D80CA2;
-  --pink: #F72585;
-  --coral: #F43D47;
-  --orange: #FF7A00;
-
-  /* Typography */
-  --text-primary: #17182B;
-  --text-secondary: #303044;
-  --text-muted: #68677C;
-
-  /* Borders */
-  --border-primary: #E6DFF2;
-
-  /* Main gradient */
-  --gradient-primary: linear-gradient(
-    90deg,
-    #8B00F5 0%,
-    #D80CA2 35%,
-    #F72585 60%,
-    #F43D47 80%,
-    #FF7A00 100%
-  );
-
-  /* Soft gradient background */
-  --gradient-soft: linear-gradient(
-    120deg,
-    #F3E8FF 0%,
-    #FFFFFF 50%,
-    #FFF0EA 100%
-  );
-
-  /* Shadows */
-  --shadow-card: 0 6px 20px rgba(104, 62, 162, 0.12);
-  --shadow-button: 0 5px 16px rgba(216, 12, 162, 0.22);
-
-  /* Rounded corners */
-  --radius-card: 16px;
-  --radius-button: 999px;
-
-  font-family: 'Inter', sans-serif;
-  color: var(--text-primary);
-  background: var(--bg-primary);
+  --void: #04060b;
+  --deep: #080d16;
+  --panel: #0b121e;
+  --panel-soft: #0f1928;
+  --line: rgba(143, 228, 255, .16);
+  --cyan: #7de8ff;
+  --cyan-bright: #d4f8ff;
+  --violet: #8b5cf6;
+  --acid: #c6ff4a;
+  --text: #edf8ff;
+  --muted: #88a0b3;
+  --mono: 'Space Mono', monospace;
+  --display: 'Exo 2', sans-serif;
+  font-family: var(--display);
+  color: var(--text);
+  background: var(--void);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; }
-a { color: inherit; }
+html { scroll-behavior: smooth; background: var(--void); }
+body { margin: 0; min-width: 320px; background: var(--void); }
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: var(--bg-soft-purple); color: var(--primary); }
+a { color: inherit; }
+::selection { color: var(--void); background: var(--cyan); }
