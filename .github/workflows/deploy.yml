@@ -1,7 +1,9 @@
 name: Deploy AshanDevPro to Namecheap
 
-# Manual deployment first
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
