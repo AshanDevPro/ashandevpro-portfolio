@@ -1,29 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Space+Mono:wght@400;700&display=swap');
-
 :root {
-  --void: #04060b;
-  --deep: #100711;
-  --panel: #160a19;
-  --panel-soft: #221026;
-  --line: rgba(241, 86, 125, .22);
-  --cyan: #ff4f70;
-  --cyan-bright: #ffe3ee;
-  --violet: #a855f7;
-  --acid: #d7a5ff;
-  --text: #fff1f7;
-  --muted: #b796ae;
-  --mono: 'Space Mono', monospace;
-  --display: 'Exo 2', sans-serif;
-  font-family: var(--display);
-  color: var(--text);
-  background: var(--void);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  background: #000;
+  color: #fff;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--void); }
-body { margin: 0; min-width: 320px; background: var(--void); }
-button, a { -webkit-tap-highlight-color: transparent; }
-a { color: inherit; }
-::selection { color: var(--void); background: var(--cyan); }
+html, body, #root { min-width: 320px; min-height: 100%; margin: 0; background: #000; }
