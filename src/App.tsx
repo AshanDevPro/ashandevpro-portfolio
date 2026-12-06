@@ -1,6 +1,85 @@
 import './App.css'
 
+const projectPages = {
+  'neon-runner': {
+    category: 'Game Development · 2024',
+    title: 'Neon Runner',
+    description: 'Race through a glowing futuristic city, master precise movement and beat your highest score.',
+    meta: 'Engine: Unity · Platform: PC',
+    preview: 'project-preview-purple',
+    overview: 'Neon Runner is a fast arcade experience focused on responsive movement, dramatic lighting and replayable score-chasing gameplay.',
+    features: ['Responsive movement system', 'Procedural obstacle runs', 'Online-ready high score flow'],
+    role: 'Game Design · Programming · Visual Direction',
+  },
+  taskflow: {
+    category: 'Web Application · 2025',
+    title: 'TaskFlow',
+    description: 'A streamlined productivity platform designed to help creative teams plan, focus and ship.',
+    meta: 'Stack: React · TypeScript',
+    preview: 'project-preview-blue',
+    overview: 'TaskFlow gives small teams a clear view of priorities, deadlines and progress without adding unnecessary complexity.',
+    features: ['Drag-and-drop task boards', 'Team progress dashboard', 'Responsive workspace layout'],
+    role: 'UI Design · Frontend Development',
+  },
+  'studio-os': {
+    category: 'Digital Product · 2026',
+    title: 'Studio OS',
+    description: 'A flexible digital workspace concept bringing projects, notes and creative workflows together.',
+    meta: 'Role: Product Design · Development',
+    preview: 'project-preview-orange',
+    overview: 'Studio OS is a unified workspace concept for independent creators who want their ideas, projects and daily process in one place.',
+    features: ['Modular project workspace', 'Quick capture notes', 'Focused dark-mode interface'],
+    role: 'Product Strategy · UX · Development',
+  },
+} as const
+
+function ProjectPage({ project }: { project: keyof typeof projectPages }) {
+  const details = projectPages[project]
+
+  return (
+    <main className="project-page black-screen">
+      <div className="project-page-inner">
+        <a className="project-back-link" href="/">← Back to home</a>
+        <div className="project-showcase">
+          <div className="project-showcase-left">
+            <div className={`project-page-preview ${details.preview}`} aria-hidden="true" />
+            <div className="project-page-content">
+              <span>{details.category}</span>
+              <h1>{details.title}</h1>
+              <p>{details.description}</p>
+              <small>{details.meta}</small>
+            </div>
+          </div>
+          <aside className="project-highlight">
+            <span className="project-highlight-label">Project Highlights</span>
+            <div>
+              <h2>Overview</h2>
+              <p>{details.overview}</p>
+            </div>
+            <div>
+              <h2>Key Features</h2>
+              <ul>
+                {details.features.map((feature) => <li key={feature}>{feature}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h2>My Role</h2>
+              <p>{details.role}</p>
+            </div>
+            <a className="project-highlight-button" href="mailto:hello@ashandev.com">Discuss a similar project →</a>
+          </aside>
+        </div>
+      </div>
+    </main>
+  )
+}
+
 function App() {
+  const projectSlug = window.location.pathname.split('/').filter(Boolean)[1]
+  if (window.location.pathname.startsWith('/projects/') && projectSlug && projectSlug in projectPages) {
+    return <ProjectPage project={projectSlug as keyof typeof projectPages} />
+  }
+
   return (
     <main className="black-screen" id="top" aria-label="Ashan Dev website">
       <div className="page-frame">
@@ -17,33 +96,62 @@ function App() {
             <a className="hero-button" href="#projects">Explore My Work</a>
             <a className="hero-button hero-button-secondary" href="#contact">Hire Me</a>
           </div>
+          <div className="focus-stats" aria-label="Focus areas and developer statistics">
+            <div className="focus-areas">
+              <h2>My Focus Areas</h2>
+              <ul>
+                <li><span aria-hidden="true">⌁</span> Game Design &amp; Development</li>
+                <li><span aria-hidden="true">▱</span> Real-time 3D/2D Systems</li>
+                <li><span aria-hidden="true">&lt;/&gt;</span> Full-stack Development</li>
+                <li><span aria-hidden="true">✣</span> AI &amp; Interactive Experiences</li>
+              </ul>
+            </div>
+            <div className="stats-row">
+              <div className="stat-item">
+                <strong>100+</strong>
+                <span>Projects<br />Completed</span>
+              </div>
+              <div className="stat-item">
+                <strong>5+</strong>
+                <span>Years of<br />Experience</span>
+              </div>
+              <div className="stat-item">
+                <strong>100%</strong>
+                <span>Project<br />Success</span>
+              </div>
+              <div className="stat-item stat-available">
+                <strong><i aria-hidden="true" />Available</strong>
+                <span>For New Projects</span>
+              </div>
+            </div>
+          </div>
           <div className="latest-projects">
             <h2 className="hero-subheadline">Latest Projects</h2>
             <div className="project-grid">
-              <article className="project-card">
+              <a className="project-card" href="/projects/neon-runner">
                 <div className="project-preview project-preview-purple" aria-hidden="true" />
                 <div className="project-card-content">
                   <span>Game Development</span>
                   <h3>Neon Runner</h3>
                   <p>A fast-paced arcade game built around timing, speed and precision.</p>
                 </div>
-              </article>
-              <article className="project-card">
+              </a>
+              <a className="project-card" href="/projects/taskflow">
                 <div className="project-preview project-preview-blue" aria-hidden="true" />
                 <div className="project-card-content">
                   <span>Web Application</span>
                   <h3>TaskFlow</h3>
                   <p>A focused productivity dashboard for organizing work with clarity.</p>
                 </div>
-              </article>
-              <article className="project-card">
+              </a>
+              <a className="project-card" href="/projects/studio-os">
                 <div className="project-preview project-preview-orange" aria-hidden="true" />
                 <div className="project-card-content">
                   <span>Digital Product</span>
                   <h3>Studio OS</h3>
                   <p>A flexible workspace concept for creative teams and digital makers.</p>
                 </div>
-              </article>
+              </a>
             </div>
           </div>
         </section>
