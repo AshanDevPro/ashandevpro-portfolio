@@ -1,7 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&display=swap');
+
 :root {
   background: #000;
   color: #fff;
+  font-family: 'Oxanium', sans-serif;
 }
 
 * { box-sizing: border-box; }
 html, body, #root { min-width: 320px; min-height: 100%; margin: 0; background: #000; }
+body { font-family: 'Oxanium', sans-serif; }
