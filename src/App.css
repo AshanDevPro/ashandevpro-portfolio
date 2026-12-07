@@ -31,9 +31,29 @@
   left: 24px;
   display: block;
   width: auto;
-  height: 36px;
+  height: 28px;
   max-width: min(250px, calc(100vw - 56px));
   object-fit: contain;
+}
+
+.top-hire-button {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  padding: 11px 18px;
+  border: 1px solid #fff;
+  color: #000;
+  background: #fff;
+  text-decoration: none;
+  font: 600 12px/1 "Oxanium", sans-serif;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.top-hire-button:hover,
+.top-hire-button:focus-visible {
+  color: #fff;
+  background: transparent;
+  transform: translateY(-2px);
 }
 
 .hero-section {
@@ -155,6 +175,24 @@
   font: 400 .8rem "Oxanium", sans-serif;
 }
 
+.project-page-hire-button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 20px;
+  border: 1px solid #fff;
+  color: #000;
+  background: #fff;
+  text-decoration: none;
+  font: 600 .75rem "Oxanium", sans-serif;
+  transition: color .2s ease, background .2s ease;
+}
+
+.project-page-hire-button:hover,
+.project-page-hire-button:focus-visible {
+  color: #fff;
+  background: transparent;
+}
+
 .project-highlight {
   margin-top: 28px;
   padding: 28px;
@@ -231,15 +269,15 @@
 }
 
 .project-preview-purple {
-  background: radial-gradient(circle at 30% 30%, #c084fc, #35105c 45%, #09000f);
+  background: radial-gradient(circle at 30% 30%, #777, #282828 45%, #090909);
 }
 
 .project-preview-blue {
-  background: radial-gradient(circle at 70% 30%, #67e8f9, #123d62 45%, #020b14);
+  background: radial-gradient(circle at 70% 30%, #aaa, #3b3b3b 45%, #090909);
 }
 
 .project-preview-orange {
-  background: radial-gradient(circle at 35% 60%, #fb923c, #6a2410 45%, #120603);
+  background: radial-gradient(circle at 35% 60%, #888, #333 45%, #0c0c0c);
 }
 
 .project-card-content {
@@ -276,15 +314,15 @@
 
 .project-detail-visual {
   min-height: 260px;
-  background: radial-gradient(circle at 45% 40%, #d8a4ff, #4d167e 42%, #09000f 82%);
+  background: radial-gradient(circle at 45% 40%, #aaa, #3d3d3d 42%, #090909 82%);
 }
 
 .project-detail-taskflow .project-detail-visual {
-  background: radial-gradient(circle at 55% 35%, #8af2ff, #145378 42%, #020b14 82%);
+  background: radial-gradient(circle at 55% 35%, #bdbdbd, #4a4a4a 42%, #090909 82%);
 }
 
 .project-detail-studio-os .project-detail-visual {
-  background: radial-gradient(circle at 40% 55%, #ffb36f, #8a2e12 42%, #120603 82%);
+  background: radial-gradient(circle at 40% 55%, #999, #404040 42%, #0c0c0c 82%);
 }
 
 .project-detail-content {
@@ -411,7 +449,7 @@
 
 .focus-areas li span {
   width: 18px;
-  color: #d995ff;
+  color: #fff;
   text-align: center;
   font-size: 1rem;
 }
@@ -447,7 +485,7 @@
 }
 
 .stat-item strong {
-  color: #e293ff;
+  color: #fff;
 }
 
 .stat-available strong {
@@ -461,8 +499,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #4cff69;
-  box-shadow: 0 0 12px #4cff69;
+  background: #fff;
+  box-shadow: 0 0 12px #fff;
 }
 
 .site-footer {
@@ -490,6 +528,13 @@
     left: 16px;
     height: 28px;
     max-width: calc(100vw - 40px);
+  }
+
+  .top-hire-button {
+    top: 16px;
+    right: 16px;
+    padding: 10px 14px;
+    font-size: 11px;
   }
 
   .hero-section {

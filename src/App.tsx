@@ -48,6 +48,7 @@ function ProjectPage({ project }: { project: keyof typeof projectPages }) {
               <h1>{details.title}</h1>
               <p>{details.description}</p>
               <small>{details.meta}</small>
+              <a className="project-page-hire-button" href="mailto:hello@ashandev.com">Hire Me</a>
             </div>
           </div>
           <aside className="project-highlight">
@@ -85,6 +86,7 @@ function App() {
       <div className="page-frame">
         <header className="top-bar">
           <img className="top-logo" src="/logo.png" alt="Ashan Dev" />
+          <a className="top-hire-button" href="#contact">Hire Me</a>
         </header>
         <section className="hero-section" aria-labelledby="hero-title">
           <h1 id="hero-title">Building Games, Software &amp; Digital Experiences.</h1>
