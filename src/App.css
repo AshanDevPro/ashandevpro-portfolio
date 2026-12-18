@@ -86,6 +86,124 @@
   margin-top: 72px;
 }
 
+.contact-section {
+  margin-top: 88px;
+  padding: 28px 0 120px;
+  border-top: 1px solid #292929;
+}
+
+.brands-section {
+  margin-top: 88px;
+  padding: 28px 0 0;
+  border-top: 1px solid #292929;
+}
+
+.brand-location {
+  color: #888;
+  font: 500 .68rem/1 "Oxanium", sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.brand-card {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 18px;
+  align-items: start;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #292929;
+  background: linear-gradient(145deg, #111, #080808);
+}
+
+.brand-logo-placeholder {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 1px solid #555;
+  color: #fff;
+  font: 700 1.1rem/1 "Oxanium", sans-serif;
+  letter-spacing: -.08em;
+}
+
+.brand-card h3 {
+  margin: 9px 0 8px;
+  color: #fff;
+  font: 600 1.25rem/1.1 "Oxanium", sans-serif;
+}
+
+.brand-card p {
+  margin: 0;
+  color: #999;
+  font: 400 .82rem/1.6 "Oxanium", sans-serif;
+}
+
+.brand-location {
+  grid-column: 1 / -1;
+  padding-top: 16px;
+  border-top: 1px solid #292929;
+}
+
+.contact-section > p {
+  max-width: 560px;
+  margin: 16px 0 0;
+  color: #999;
+  font: 400 .9rem/1.6 "Oxanium", sans-serif;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #292929;
+  background: #0b0b0b;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  border-color: #777;
+  transform: translateY(-2px);
+}
+
+.contact-card span {
+  color: #888;
+  font: 500 .68rem/1 "Oxanium", sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.contact-card strong {
+  overflow-wrap: anywhere;
+  color: #fff;
+  font: 500 .9rem/1.4 "Oxanium", sans-serif;
+}
+
+.contact-card-static:hover,
+.contact-card-static:focus-visible {
+  border-color: #292929;
+  transform: none;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -543,6 +661,25 @@
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brands-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-card {
+    grid-template-columns: 64px 1fr;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .brand-logo-placeholder {
+    width: 64px;
+    height: 64px;
   }
 
   .project-detail {

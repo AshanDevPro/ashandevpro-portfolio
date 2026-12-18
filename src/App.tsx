@@ -48,7 +48,7 @@ function ProjectPage({ project }: { project: keyof typeof projectPages }) {
               <h1>{details.title}</h1>
               <p>{details.description}</p>
               <small>{details.meta}</small>
-              <a className="project-page-hire-button" href="mailto:hello@ashandev.com">Hire Me</a>
+              <a className="project-page-hire-button" href="mailto:isharaashanpro@gmail.com">Hire Me</a>
             </div>
           </div>
           <aside className="project-highlight">
@@ -67,7 +67,7 @@ function ProjectPage({ project }: { project: keyof typeof projectPages }) {
               <h2>My Role</h2>
               <p>{details.role}</p>
             </div>
-            <a className="project-highlight-button" href="mailto:hello@ashandev.com">Discuss a similar project →</a>
+            <a className="project-highlight-button" href="mailto:isharaashanpro@gmail.com">Discuss a similar project →</a>
           </aside>
         </div>
       </div>
@@ -156,6 +156,53 @@ function App() {
               </a>
             </div>
           </div>
+          <section className="brands-section" aria-labelledby="brands-title">
+            <h2 className="hero-subheadline" id="brands-title">My Other Brands</h2>
+            <div className="brands-grid">
+              <article className="brand-card">
+                <div className="brand-logo-placeholder" aria-label="99Back Studios logo placeholder">99B</div>
+                <div>
+                  <h3>99Back Studios</h3>
+                  <p>The international publishing label for releasing games and applications to audiences worldwide.</p>
+                </div>
+                <span className="brand-location">International · Publishing Brand</span>
+              </article>
+              <article className="brand-card">
+                <div className="brand-logo-placeholder" aria-label="GameLab.lk logo placeholder">GL</div>
+                <div>
+                  <h3>GameLab.lk</h3>
+                  <p>A local Sri Lankan brand for personal game development, experiments and community-focused projects.</p>
+                </div>
+                <span className="brand-location">Sri Lanka · Personal Brand</span>
+              </article>
+            </div>
+          </section>
+          <section className="contact-section" id="contact" aria-labelledby="contact-title">
+            <h2 className="hero-subheadline" id="contact-title">Let&apos;s Work Together</h2>
+            <p>Have a project in mind? Get in touch and let&apos;s build something great.</p>
+            <div className="contact-grid">
+              <a className="contact-card" href="mailto:ashandevofficial@gmail.com">
+                <span>Email</span>
+                <strong>ashandevofficial@gmail.com</strong>
+              </a>
+              <a className="contact-card" href="mailto:isharaashanpro@gmail.com">
+                <span>Email</span>
+                <strong>isharaashanpro@gmail.com</strong>
+              </a>
+              <a className="contact-card" href="https://wa.me/94772590277" target="_blank" rel="noreferrer">
+                <span>WhatsApp</span>
+                <strong>+94 77 259 0277</strong>
+              </a>
+              <a className="contact-card" href="tel:+94772590277">
+                <span>Mobile</span>
+                <strong>+94 77 259 0277</strong>
+              </a>
+              <div className="contact-card contact-card-static">
+                <span>Address</span>
+                <strong>Kalutara North, Sri Lanka</strong>
+              </div>
+            </div>
+          </section>
         </section>
         <footer className="site-footer">
           Ashan Dev © 2026. All rights reserved.
