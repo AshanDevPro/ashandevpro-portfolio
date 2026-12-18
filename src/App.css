@@ -114,7 +114,7 @@
 
 .brand-card {
   display: grid;
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 96px 1fr;
   gap: 18px;
   align-items: start;
   min-width: 0;
@@ -123,15 +123,15 @@
   background: linear-gradient(145deg, #111, #080808);
 }
 
-.brand-logo-placeholder {
-  display: grid;
-  width: 76px;
-  height: 76px;
-  place-items: center;
+.brand-logo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
   border: 1px solid #555;
-  color: #fff;
-  font: 700 1.1rem/1 "Oxanium", sans-serif;
-  letter-spacing: -.08em;
+  background: #0b0b0b;
+  object-fit: contain;
+  padding: 4px;
 }
 
 .brand-card h3 {
@@ -672,14 +672,14 @@
   }
 
   .brand-card {
-    grid-template-columns: 64px 1fr;
+    grid-template-columns: 76px 1fr;
     gap: 14px;
     padding: 18px;
   }
 
-  .brand-logo-placeholder {
-    width: 64px;
-    height: 64px;
+  .brand-logo {
+    width: 76px;
+    height: 76px;
   }
 
   .project-detail {

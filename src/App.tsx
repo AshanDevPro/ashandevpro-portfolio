@@ -160,7 +160,7 @@ function App() {
             <h2 className="hero-subheadline" id="brands-title">My Other Brands</h2>
             <div className="brands-grid">
               <article className="brand-card">
-                <div className="brand-logo-placeholder" aria-label="99Back Studios logo placeholder">99B</div>
+                <img className="brand-logo" src="/assets/brandlogos/99backstudioslogo.png" alt="99Back Studios logo" />
                 <div>
                   <h3>99Back Studios</h3>
                   <p>The international publishing label for releasing games and applications to audiences worldwide.</p>
@@ -168,7 +168,7 @@ function App() {
                 <span className="brand-location">International · Publishing Brand</span>
               </article>
               <article className="brand-card">
-                <div className="brand-logo-placeholder" aria-label="GameLab.lk logo placeholder">GL</div>
+                <img className="brand-logo" src="/assets/brandlogos/gamelblklogo.png" alt="GameLab.lk logo" />
                 <div>
                   <h3>GameLab.lk</h3>
                   <p>A local Sri Lankan brand for personal game development, experiments and community-focused projects.</p>
