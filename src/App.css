@@ -36,6 +36,31 @@
   object-fit: contain;
 }
 
+.site-notice {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid #8d2525;
+  background: rgba(92, 0, 0, .2);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 600 10px/1 "Oxanium", sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.site-notice strong {
+  color: #ff4b4b;
+}
+
+.site-notice span {
+  color: #fff;
+}
+
 .top-hire-button {
   position: absolute;
   top: 22px;
@@ -167,9 +192,10 @@
 }
 
 .contact-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
   gap: 9px;
+  column-gap: 12px;
   min-width: 0;
   padding: 18px;
   border: 1px solid #292929;
@@ -185,7 +211,7 @@
   transform: translateY(-2px);
 }
 
-.contact-card span {
+.contact-card > span:not(.contact-icon) {
   color: #888;
   font: 500 .68rem/1 "Oxanium", sans-serif;
   letter-spacing: .1em;
@@ -193,9 +219,26 @@
 }
 
 .contact-card strong {
+  grid-column: 2;
   overflow-wrap: anywhere;
   color: #fff;
   font: 500 .9rem/1.4 "Oxanium", sans-serif;
+}
+
+.contact-icon {
+  display: grid;
+  grid-row: 1 / span 2;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #555;
+  color: #fff;
+  font: 600 .7rem/1 "Oxanium", sans-serif;
+  letter-spacing: -.04em;
+}
+
+.contact-icon[data-icon="☎"] {
+  font-size: 1rem;
 }
 
 .contact-card-static:hover,
@@ -638,7 +681,7 @@
   }
 
   .top-bar {
-    height: 68px;
+    height: 104px;
   }
 
   .top-logo {
@@ -653,6 +696,13 @@
     right: 16px;
     padding: 10px 14px;
     font-size: 11px;
+  }
+
+  .site-notice {
+    top: 68px;
+    left: 16px;
+    transform: none;
+    font-size: 9px;
   }
 
   .hero-section {

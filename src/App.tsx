@@ -85,6 +85,10 @@ function App() {
     <main className="black-screen" id="top" aria-label="Ashan Dev website">
       <div className="page-frame">
         <header className="top-bar">
+          <div className="site-notice" role="status">
+            <strong>Website Under Maintenance</strong>
+            <span>Opening Soon</span>
+          </div>
           <img className="top-logo" src="/logo.png" alt="Ashan Dev" />
           <a className="top-hire-button" href="#contact">Hire Me</a>
         </header>
@@ -182,22 +186,37 @@ function App() {
             <p>Have a project in mind? Get in touch and let&apos;s build something great.</p>
             <div className="contact-grid">
               <a className="contact-card" href="mailto:ashandevofficial@gmail.com">
+                <span className="contact-icon" data-icon="@" aria-hidden="true" />
                 <span>Email</span>
                 <strong>ashandevofficial@gmail.com</strong>
               </a>
               <a className="contact-card" href="mailto:isharaashanpro@gmail.com">
+                <span className="contact-icon" data-icon="@" aria-hidden="true" />
                 <span>Email</span>
                 <strong>isharaashanpro@gmail.com</strong>
               </a>
               <a className="contact-card" href="https://wa.me/94772590277" target="_blank" rel="noreferrer">
+                <span className="contact-icon" data-icon="WA" aria-hidden="true" />
                 <span>WhatsApp</span>
                 <strong>+94 77 259 0277</strong>
               </a>
               <a className="contact-card" href="tel:+94772590277">
+                <span className="contact-icon" data-icon="☎" aria-hidden="true" />
                 <span>Mobile</span>
                 <strong>+94 77 259 0277</strong>
               </a>
+              <a className="contact-card" href="https://www.fiverr.com/s/d0NdwRY" target="_blank" rel="noreferrer">
+                <span className="contact-icon" data-icon="fi" aria-hidden="true" />
+                <span>Fiverr</span>
+                <strong>View my Fiverr profile</strong>
+              </a>
+              <a className="contact-card" href="https://www.fiverr.com/s/Vro4w3l" target="_blank" rel="noreferrer">
+                <span className="contact-icon" data-icon="fi" aria-hidden="true" />
+                <span>Fiverr Gig</span>
+                <strong>Game development services</strong>
+              </a>
               <div className="contact-card contact-card-static">
+                <span className="contact-icon" data-icon="⌖" aria-hidden="true" />
                 <span>Address</span>
                 <strong>Kalutara North, Sri Lanka</strong>
               </div>
