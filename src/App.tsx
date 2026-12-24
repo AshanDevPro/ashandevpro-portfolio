@@ -1,4 +1,5 @@
 import './App.css'
+import InteractiveDots from './InteractiveDots'
 
 const projectPages = {
   'neon-runner': {
@@ -38,6 +39,7 @@ function ProjectPage({ project }: { project: keyof typeof projectPages }) {
 
   return (
     <main className="project-page black-screen">
+      <InteractiveDots />
       <div className="project-page-inner">
         <a className="project-back-link" href="/">← Back to home</a>
         <div className="project-showcase">
@@ -83,6 +85,7 @@ function App() {
 
   return (
     <main className="black-screen" id="top" aria-label="Ashan Dev website">
+      <InteractiveDots />
       <div className="page-frame">
         <header className="top-bar">
           <div className="site-notice" role="status">
