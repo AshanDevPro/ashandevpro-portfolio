@@ -1,5 +1,6 @@
 import './App.css'
 import InteractiveDots from './InteractiveDots'
+import Gallery from './gallery/Gallery'
 
 const projectPages = {
   'neon-runner': {
@@ -93,7 +94,10 @@ function App() {
             <span>Opening Soon</span>
           </div>
           <img className="top-logo" src="/logo.png" alt="Ashan Dev" />
-          <a className="top-hire-button" href="#contact">Hire Me</a>
+          <nav className="top-nav" aria-label="Main">
+            <a className="top-nav-link" href="#gallery">My Gallery</a>
+            <a className="top-hire-button" href="#contact">Hire Me</a>
+          </nav>
         </header>
         <section className="hero-section" aria-labelledby="hero-title">
           <h1 id="hero-title">Building Games, Software &amp; Digital Experiences.</h1>
@@ -163,6 +167,7 @@ function App() {
               </a>
             </div>
           </div>
+          <Gallery />
           <section className="brands-section" aria-labelledby="brands-title">
             <h2 className="hero-subheadline" id="brands-title">My Other Brands</h2>
             <div className="brands-grid">

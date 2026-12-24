@@ -69,10 +69,30 @@
   color: #fff;
 }
 
-.top-hire-button {
+.top-nav {
   position: absolute;
   top: 22px;
   right: 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.top-nav-link {
+  padding: 11px 0;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  font: 600 12px/1 "Oxanium", sans-serif;
+  transition: color .2s ease;
+}
+
+.top-nav-link:hover,
+.top-nav-link:focus-visible {
+  color: #aaa;
+}
+
+.top-hire-button {
   padding: 11px 18px;
   border: 1px solid #fff;
   color: #000;
@@ -90,8 +110,12 @@
 }
 
 .hero-section {
-  max-width: 760px;
   padding: clamp(96px, 16vh, 180px) 24px 180px;
+}
+
+/* Text column width. The gallery is the one block that uses the full page width. */
+:where(.hero-section > :not(.gallery-section)) {
+  max-width: 712px;
 }
 
 .hero-section h1 {
@@ -684,13 +708,31 @@
   letter-spacing: .04em;
 }
 
+/* Move the notice below the logo before it meets the navigation. */
+@media (max-width: 860px) {
+  .top-bar {
+    height: 104px;
+  }
+
+  .site-notice {
+    top: 68px;
+    left: 24px;
+    transform: none;
+  }
+}
+
+/* Scale the logo down so it clears the navigation on phones. */
+@media (max-width: 430px) {
+  .black-screen .top-logo {
+    top: 33px;
+    height: 5vw;
+    transform: translateY(-50%);
+  }
+}
+
 @media (max-width: 520px) {
   .page-frame {
     width: min(100% - 32px, 1280px);
-  }
-
-  .top-bar {
-    height: 104px;
   }
 
   .top-logo {
@@ -700,17 +742,23 @@
     max-width: calc(100vw - 40px);
   }
 
-  .top-hire-button {
+  .top-nav {
     top: 16px;
     right: 16px;
+    gap: 14px;
+  }
+
+  .top-nav-link {
+    font-size: 11px;
+  }
+
+  .top-hire-button {
     padding: 10px 14px;
     font-size: 11px;
   }
 
   .site-notice {
-    top: 68px;
     left: 16px;
-    transform: none;
     font-size: 9px;
   }
 
