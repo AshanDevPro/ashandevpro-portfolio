@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Content and files from a locally running dashboard
+/ashandevpro-data
+/public/uploads/*
+!/public/uploads/.htaccess

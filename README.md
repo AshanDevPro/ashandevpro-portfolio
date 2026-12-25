@@ -31,32 +31,48 @@ If you are developing a production application, we recommend enabling type-aware
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
 
-## My Gallery
+## Admin dashboard
 
-All gallery content is in [src/gallery/projects.ts](src/gallery/projects.ts). The components read from that file, so you never need to touch them to change a project.
+Projects, WebGL game demos, categories and the texts on the site are managed at `/admin/`. Changes go live as soon as you save. No code change or deploy is needed.
 
-| To do this | Change this in `projects.ts` |
+### First sign-in
+
+1. Deploy the site, then open `https://<your domain>/admin/` once.
+2. In cPanel, open File Manager and read `ashandevpro-data/setup-code.txt`. The folder is next to `public_html`, not inside it.
+3. Enter the code and choose a password.
+
+**Forgot the password?** Delete `ashandevpro-data/admin.json` in File Manager, open `/admin/` again and repeat the steps. Your content stays.
+
+The server needs PHP 8.1 or newer with the `zip` extension (cPanel → Select PHP Version).
+
+### Adding a WebGL demo
+
+1. Build for WebGL and zip the build folder, with `index.html` inside.
+2. In the dashboard, open **Game demos → New game demo** and drop the ZIP on the page.
+3. Add a title, thumbnail and controls, set the status to Published and save. The game is at `/play/<address>`.
+
+Unity's gzip and Brotli compression both work. For a game hosted elsewhere, choose **Embed from another site** and paste its address or embed code.
+
+Uploaded games run on your own domain, so only upload builds you trust.
+
+### Where things are stored
+
+| What | Where on the server | Changed by a deploy |
+| --- | --- | --- |
+| Content, password, last 40 backups | `~/ashandevpro-data/` (private) | Never |
+| Images, videos, game builds | `public_html/uploads/` | Never |
+| Published content the site reads | `public_html/uploads/content.json` | Never |
+
+Backups in the dashboard cover the content, not the uploaded files. Download both folders now and then for a full copy.
+
+### Code
+
+| Part | Folder |
 | --- | --- |
-| Add or remove a project | Add or delete an entry in `projects` |
-| Change the display order | Move the entry up or down |
-| Feature a project | `featured: true` |
-| Change the device | `device`: `phone-portrait`, `phone-landscape`, `monitor`, `laptop` or `browser` |
-| Change the filters it appears under | `categories`: any of `games`, `computer`, `mobile` |
-| Show a Live Demo or Download button on the card | `links: [{ label: 'Live Demo', href: '...', primary: true }]` |
-| Finish a placeholder entry | Replace its text, then delete `placeholder: true` |
+| Dashboard | `src/admin/` |
+| Server side (PHP) | `public/api/` |
+| Content fields | `src/content/types.ts`, checked by `public/api/lib/validate.php` |
+| Starting content, used until the first sign-in | `src/content/defaults.ts` |
+| Public project and game pages | `src/site/` |
 
-### Adding screenshots and videos
-
-1. Put the files in `public/gallery/<project-id>/`.
-2. Set `src` on the matching `media` item, without `public`:
-
-```ts
-media: [
-  { type: 'image', src: '/gallery/neon-runner/01.webp', alt: 'Player jumping between rooftops' },
-  { type: 'video', src: '/gallery/neon-runner/trailer.mp4', poster: '/gallery/neon-runner/trailer.webp', alt: 'Gameplay trailer' },
-]
-```
-
-An item without `src`, or whose file cannot be loaded, shows a labelled placeholder. Media is never stretched or cropped: if its shape differs from the screen, black bars fill the gap. To match the screen to your media, set `screenRatio`, for example `screenRatio: 9 / 16`.
-
-Use WebP images up to about 1600 px on the long side, and H.264 MP4 videos. Always give videos a `poster`: videos only download when a visitor presses play.
+To run the dashboard locally, install PHP and use two terminals: `npm run dev:api` and `npm run dev`. Then open `http://localhost:5173/admin/`. Local content is separate from the live site.

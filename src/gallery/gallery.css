@@ -492,6 +492,7 @@ html:has(.gallery-modal[open]) {
 }
 
 .gallery-modal-details p {
+  white-space: pre-line;
   margin: 0;
   color: #aaa;
   font: 400 .9rem/1.7 "Oxanium", sans-serif;

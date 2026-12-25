@@ -1,29 +1,36 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import './gallery.css'
 import GalleryCard from './GalleryCard'
 import ProjectModal from './ProjectModal'
-import { categories, projects } from './projects'
-import type { CategoryId } from './types'
+import type { Category, Demo, Project } from '../content/types'
 
-type Filter = CategoryId | 'all'
+const ALL = 'all'
 
-const filters: { id: Filter; label: string }[] = [{ id: 'all', label: 'All Projects' }, ...categories]
+type GalleryProps = {
+  projects: Project[]
+  categories: Category[]
+  demos: Demo[]
+}
 
-const getProjects = (filter: Filter) =>
-  filter === 'all' ? projects : projects.filter((project) => project.categories.includes(filter))
-
-function Gallery() {
+function Gallery({ projects, categories, demos }: GalleryProps) {
   const gridRef = useRef<HTMLDivElement>(null)
   const previousRects = useRef<Map<string, DOMRect> | null>(null)
-  const [filter, setFilter] = useState<Filter>('all')
+  const [filter, setFilter] = useState(ALL)
   const [activeId, setActiveId] = useState<string | null>(null)
 
+  const getProjects = (id: string) =>
+    id === ALL ? projects : projects.filter((project) => project.categories.includes(id))
+  const getDemo = (project: Project) => demos.find((demo) => demo.projectId === project.id)
+
+  const filters = [
+    { id: ALL, label: 'All Projects' },
+    ...categories.filter(({ id }) => getProjects(id).length > 0),
+  ]
   const visibleProjects = getProjects(filter)
   const activeIndex = visibleProjects.findIndex((project) => project.id === activeId)
 
   const getCards = () => Array.from(gridRef.current?.querySelectorAll<HTMLElement>('.gallery-card') ?? [])
 
-  const changeFilter = (next: Filter) => {
+  const changeFilter = (next: string) => {
     if (next === filter) return
     previousRects.current = new Map(getCards().map((card) => [card.dataset.id!, card.getBoundingClientRect()]))
     setFilter(next)
@@ -71,13 +78,14 @@ function Gallery() {
       </p>
       <div className="gallery-grid" ref={gridRef}>
         {visibleProjects.map((project) => (
-          <GalleryCard key={project.id} project={project} onOpen={setActiveId} />
+          <GalleryCard key={project.id} project={project} demo={getDemo(project)} onOpen={setActiveId} />
         ))}
       </div>
-      {visibleProjects.length === 0 && <p className="gallery-intro">Projects in this category are coming soon.</p>}
+      {visibleProjects.length === 0 && <p className="gallery-intro">Projects are coming soon.</p>}
       {activeIndex >= 0 && (
         <ProjectModal
           project={visibleProjects[activeIndex]}
+          demo={getDemo(visibleProjects[activeIndex])}
           hasSiblings={visibleProjects.length > 1}
           onStep={stepProject}
           onClose={() => setActiveId(null)}

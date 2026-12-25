@@ -2,17 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import type { TouchEvent } from 'react'
 import DeviceMockup from './DeviceMockup'
 import MediaView from './MediaView'
-import type { GalleryProject } from './types'
+import { getCover } from '../content/cover'
+import type { Project } from '../content/types'
+import './gallery.css'
 
 const SWIPE_DISTANCE = 45
 
-function MediaCarousel({ project }: { project: GalleryProject }) {
+function MediaCarousel({ project }: { project: Project }) {
   const stageRef = useRef<HTMLDivElement>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const [index, setIndex] = useState(0)
   const [expanded, setExpanded] = useState(false)
-  const count = project.media.length
-  const current = project.media[index]
+  const media = project.media.length > 0 ? project.media : [getCover(project)]
+  const count = media.length
+  const current = media[index]
 
   useEffect(() => {
     const syncFullscreen = () => {
@@ -64,8 +67,6 @@ function MediaCarousel({ project }: { project: GalleryProject }) {
     if (Math.abs(dx) > SWIPE_DISTANCE && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1)
   }
 
-  if (!current) return null
-
   return (
     <div
       ref={stageRef}
@@ -90,7 +91,7 @@ function MediaCarousel({ project }: { project: GalleryProject }) {
             <button type="button" className="icon-button" aria-label="Previous image or video" onClick={() => move(-1)}>←</button>
             <button type="button" className="icon-button" aria-label="Next image or video" onClick={() => move(1)}>→</button>
             <div className="carousel-dots">
-              {project.media.map((item, itemIndex) => (
+              {media.map((item, itemIndex) => (
                 <button
                   type="button"
                   key={itemIndex}

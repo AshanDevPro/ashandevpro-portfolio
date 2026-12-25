@@ -1,23 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import DeviceMockup from './DeviceMockup'
 import MediaView from './MediaView'
-import type { GalleryProject, ProjectMedia } from './types'
-
-function getCover(project: GalleryProject): ProjectMedia {
-  const alt = `${project.title} preview`
-  if (project.thumbnail) return { type: 'image', src: project.thumbnail, alt }
-  return (
-    project.media.find((item) => (item.type === 'video' ? item.poster : item.src)) ??
-    project.media[0] ?? { type: 'image', alt }
-  )
-}
+import { getCover } from '../content/cover'
+import type { Demo, Project } from '../content/types'
+import './gallery.css'
 
 type GalleryCardProps = {
-  project: GalleryProject
+  project: Project
+  demo?: Demo
   onOpen: (id: string) => void
 }
 
-function GalleryCard({ project, onOpen }: GalleryCardProps) {
+const count = (number: number, noun: string) => (number > 0 ? `${number} ${noun}${number === 1 ? '' : 's'}` : '')
+
+function GalleryCard({ project, demo, onOpen }: GalleryCardProps) {
   const cardRef = useRef<HTMLElement>(null)
   const [visible, setVisible] = useState(false)
   const cover = getCover(project)
@@ -63,8 +59,7 @@ function GalleryCard({ project, onOpen }: GalleryCardProps) {
         <div className="gallery-card-meta">
           {project.platforms.length > 0 && <span>{project.platforms.join(' · ')}</span>}
           <span>
-            {imageCount} {imageCount === 1 ? 'image' : 'images'}
-            {videoCount > 0 && ` · ${videoCount} ${videoCount === 1 ? 'video' : 'videos'}`}
+            {[count(imageCount, 'image'), count(videoCount, 'video')].filter(Boolean).join(' · ')}
           </span>
         </div>
         <div className="gallery-card-actions">
@@ -77,9 +72,18 @@ function GalleryCard({ project, onOpen }: GalleryCardProps) {
           >
             View Project
           </button>
-          {project.links?.filter((link) => link.primary).map((link) => (
+          {demo && (
             <a
-              key={link.href}
+              className="hero-button hero-button-secondary"
+              href={`/play/${demo.id}`}
+              aria-label={`Play Demo: ${demo.title}`}
+            >
+              Play Demo
+            </a>
+          )}
+          {project.links.filter((link) => link.primary).map((link) => (
+            <a
+              key={link.label + link.href}
               className="hero-button hero-button-secondary"
               href={link.href}
               target="_blank"

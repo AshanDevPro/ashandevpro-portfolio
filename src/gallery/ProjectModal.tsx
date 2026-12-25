@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import MediaCarousel from './MediaCarousel'
-import type { GalleryProject } from './types'
+import type { Demo, Project } from '../content/types'
 
 type ProjectModalProps = {
-  project: GalleryProject
+  project: Project
+  demo?: Demo
   /** Hides the previous/next buttons when there is nothing to move to. */
   hasSiblings: boolean
   onStep: (step: number) => void
@@ -22,7 +23,7 @@ function TagList({ title, items }: { title: string; items: string[] }) {
 }
 
 /** Uses the native dialog, which handles focus trapping, Escape and focus return. */
-function ProjectModal({ project, hasSiblings, onStep, onClose }: ProjectModalProps) {
+function ProjectModal({ project, demo, hasSiblings, onStep, onClose }: ProjectModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
 
@@ -77,21 +78,21 @@ function ProjectModal({ project, hasSiblings, onStep, onClose }: ProjectModalPro
             )}
             <TagList title="Technology" items={project.technologies} />
             <TagList title="Platforms" items={project.platforms} />
-            {project.links && project.links.length > 0 && (
-              <div className="gallery-modal-links">
-                {project.links.map((link) => (
-                  <a
-                    key={link.href}
-                    className={`hero-button${link.primary ? '' : ' hero-button-secondary'}`}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {link.label} ↗
-                  </a>
-                ))}
-              </div>
-            )}
+            <div className="gallery-modal-links">
+              {demo && <a className="hero-button" href={`/play/${demo.id}`}>Play Demo</a>}
+              <a className="hero-button hero-button-secondary" href={`/projects/${project.id}`}>Project page</a>
+              {project.links.map((link) => (
+                <a
+                  key={link.label + link.href}
+                  className={`hero-button${link.primary ? '' : ' hero-button-secondary'}`}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {link.label} ↗
+                </a>
+              ))}
+            </div>
           </div>
         </div>
         {hasSiblings && (

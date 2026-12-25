@@ -1,0 +1,5 @@
+# These addresses are pages of the React app, not files on disk.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^ /index.html [L]
+</IfModule>

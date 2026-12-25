@@ -1,0 +1,40 @@
+# Files uploaded from the admin dashboard. The files themselves are not in git.
+<IfModule mod_rewrite.c>
+  RewriteEngine Off
+</IfModule>
+DirectoryIndex index.html
+
+# Nothing in here may run on the server, whatever its name.
+<FilesMatch "(?i)\.(php\d*|phtml|phar|phps|pht|cgi|pl|py|rb|sh|asp|aspx|jsp|shtml)(\.|$)">
+  Require all denied
+</FilesMatch>
+
+# Compressed Unity builds need these headers to load in the browser.
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+  AddType application/octet-stream .data .unityweb .pck
+
+  RemoveType .gz
+  AddEncoding gzip .gz
+
+  RemoveType .br
+  RemoveLanguage .br
+  AddEncoding br .br
+</IfModule>
+<FilesMatch "\.wasm\.(gz|br)$">
+  ForceType application/wasm
+</FilesMatch>
+<FilesMatch "\.js\.(gz|br)$">
+  ForceType application/javascript
+</FilesMatch>
+<FilesMatch "\.(data|symbols\.json)\.(gz|br)$">
+  ForceType application/octet-stream
+</FilesMatch>
+
+# Every upload gets a new address, so browsers can keep files. The content list must stay fresh.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+  <FilesMatch "^content\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

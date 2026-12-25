@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import type { DeviceType } from './types'
+import type { DeviceType } from '../content/types'
 
 const screenRatios: Record<DeviceType, number> = {
   'phone-portrait': 9 / 19.5,

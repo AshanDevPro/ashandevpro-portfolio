@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { ProjectMedia } from './types'
+import type { ProjectMedia } from '../content/types'
 
 type MediaViewProps = {
   media: ProjectMedia

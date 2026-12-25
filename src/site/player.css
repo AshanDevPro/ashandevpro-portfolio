@@ -1,0 +1,181 @@
+.player {
+  width: 100%;
+}
+
+/* As wide as the page allows, without making tall games higher than the window. */
+.player-screen {
+  position: relative;
+  width: min(100%, 82dvh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  margin: 0 auto;
+  border: 1px solid #292929;
+  background: #000;
+}
+
+.player-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.player-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: radial-gradient(circle at 50% 35%, #2b2b2b, #111 60%, #0b0b0b);
+  cursor: pointer;
+}
+
+.player-start img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .55;
+  transition: opacity .2s ease;
+}
+
+.player-start:hover img {
+  opacity: .8;
+}
+
+.player-start span {
+  position: relative;
+  max-width: calc(100% - 32px);
+  padding: 16px 26px;
+  border: 1px solid #fff;
+  color: #000;
+  background: #fff;
+  font: 600 1rem/1.2 "Oxanium", sans-serif;
+}
+
+.player :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.player iframe:focus-visible {
+  outline: 0;
+}
+
+.player-bar {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.player.is-expanded {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+
+.player.is-expanded .player-screen {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  aspect-ratio: auto;
+}
+
+.player.is-expanded .player-bar {
+  margin: 0;
+  padding: 8px;
+}
+
+/* ---------- Game page ---------- */
+
+.play-page h1 {
+  margin: 26px 0 0;
+  color: #fff;
+  font: 700 clamp(1.8rem, 5vw, 3rem)/1.05 "Oxanium", sans-serif;
+}
+
+.play-summary {
+  max-width: 680px;
+  margin: 12px 0 26px;
+  color: #aaa;
+  font: 400 1rem/1.6 "Oxanium", sans-serif;
+}
+
+.play-touch-note {
+  display: none;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #555;
+  color: #ddd;
+  font: 400 .85rem/1.5 "Oxanium", sans-serif;
+}
+
+@media (pointer: coarse) {
+  .play-touch-note {
+    display: block;
+  }
+}
+
+.play-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.play-details section {
+  padding: 24px;
+  border: 1px solid #292929;
+  background: #0b0b0b;
+}
+
+.play-details h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  font: 600 1.1rem/1.2 "Oxanium", sans-serif;
+}
+
+.play-details p {
+  margin: 0;
+  color: #aaa;
+  font: 400 .92rem/1.7 "Oxanium", sans-serif;
+  white-space: pre-line;
+}
+
+.play-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 16px;
+  align-items: center;
+  margin: 0;
+  color: #bbb;
+  font: 400 .88rem/1.4 "Oxanium", sans-serif;
+}
+
+.play-controls div {
+  display: contents;
+}
+
+.play-controls dd {
+  margin: 0;
+}
+
+.play-controls kbd {
+  display: inline-block;
+  padding: 7px 10px;
+  border: 1px solid #555;
+  color: #fff;
+  background: #161616;
+  font: 600 .78rem/1 "Oxanium", sans-serif;
+}
+
+.play-details .hero-button {
+  margin-top: 20px;
+}
